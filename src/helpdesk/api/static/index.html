@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoAified Desk — People &amp; IT Support</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2.1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Clean, calm editorial topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8.5 12.5c0-2 1.6-3.5 3.5-3.5 1.1 0 2 .5 2.7 1.3" />
+            <path d="M12 12h4.2" />
+            <path d="M15.5 12.5A3.5 3.5 0 0 1 12 16" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">GoAified Desk</span>
+          <span class="brand-tag">People Ops &amp; IT Helpdesk</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="status-group" aria-label="System status">
+          <span class="status-dot-pill" id="dbStatus"><i class="dot"></i>DB</span>
+          <span class="status-dot-pill" id="mcpStatus"><i class="dot"></i>MCP</span>
+          <span class="status-dot-pill" id="llmStatus"><i class="dot"></i>AI</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-switcher">
+          <label for="employeeSelect">Signed in as</label>
+          <select id="employeeSelect" aria-label="Select active employee">
+            <option value="E102">E102 · Priya Nair</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Three-column Campus Circle-style workspace -->
+    <main class="layout">
+      <!-- Left Rail: Live Employee Snapshot (changes instantly when user switches!) -->
+      <aside class="profile-rail" aria-label="Selected employee overview">
+        <div class="profile-card" id="profileCard">
+          <div class="profile-top">
+            <div class="avatar" id="empAvatar">PN</div>
+            <div class="profile-identity">
+              <h2 id="empName">Priya Nair</h2>
+              <p id="empRole">Senior AI Engineer</p>
+              <span class="emp-meta-line" id="empMeta">E102 · Engineering · Bengaluru</span>
+            </div>
+          </div>
+          <div class="profile-kv">
+            <div><span>Manager</span><strong id="empManager">Aarav Mehta</strong></div>
+            <div><span>Joined</span><strong id="empJoinDate">15 Jan 2024</strong></div>
+            <div><span>Work Email</span><strong id="empEmail" class="mono-sm">priya.nair@goaified.io</strong></div>
+          </div>
+        </div>
+
+        <div class="rail-card">
+          <div class="rail-head">
+            <h3>Leave Balance (2026)</h3>
+            <span class="leave-total" id="leaveTotalBadge">25 days left</span>
+          </div>
+          <div class="leave-bars" id="leaveBars">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div id="pendingLeaveBox" class="pending-note" hidden></div>
+        </div>
+
+        <div class="rail-card">
+          <div class="rail-head">
+            <h3>Assigned Devices</h3>
+            <span class="count-chip" id="assetCount">0</span>
+          </div>
+          <div class="compact-list" id="assetList">
+            <div class="empty-soft">Loading devices…</div>
+          </div>
+        </div>
+
+        <div class="rail-card">
+          <div class="rail-head">
+            <h3>My Open Tickets</h3>
+            <span class="count-chip" id="myTicketCount">0</span>
+          </div>
+          <div class="compact-list" id="myTicketList">
+            <div class="empty-soft">No open tickets.</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Column: Conversation & Voice -->
+      <section class="chat-column">
+        <div class="chat-banner">
+          <div>
+            <strong id="chatGreeting">Good morning, Priya</strong>
+            <span id="chatSub">Ask about leave, company policy, devices, or raise a ticket by typing or speaking.</span>
+          </div>
+          <button type="button" class="ghost-btn" id="newChatBtn" title="Clear conversation">New chat</button>
+        </div>
+
+        <div class="prompt-strip" id="quickPrompts" aria-label="Suggested questions"></div>
+
+        <div class="messages" id="messages">
+          <div class="welcome-note" id="welcomeNote">
+            <div class="welcome-kicker">HR &amp; IT Support · Grounded &amp; Private</div>
+            <h2>How can I help you today?</h2>
+            <p>
+              I answer policy questions with exact document citations, read your live employee records
+              from PostgreSQL via MCP, create support tickets, and support spoken questions—while
+              blocking prompt injections, off-topic queries, and automatically redacting sensitive PII.
+            </p>
+            <div class="welcome-grid">
+              <div class="w-tile">
+                <span class="w-num">01</span>
+                <strong>Policy Answers</strong>
+                <p>Hybrid vector + keyword search over 6 company handbooks with citations.</p>
+              </div>
+              <div class="w-tile">
+                <span class="w-num">02</span>
+                <strong>Live Records</strong>
+                <p>Parameterized FastMCP tools for leave, devices, directory, and tickets.</p>
+              </div>
+              <div class="w-tile">
+                <span class="w-num">03</span>
+                <strong>Safety Guardrails</strong>
+                <p>Blocks prompt injection, refuses off-topic chats, redacts PII before output &amp; voice.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="composer-wrap" id="chatForm">
+          <div class="composer" id="composerBar">
+            <!-- Normal input mode -->
+            <div class="composer-default">
+              <button type="button" class="mic-btn" id="micBtn" title="Click to dictate by voice (Whisper STT + Guardrails + Neural TTS)" aria-label="Start voice input">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" x2="12" y1="19" y2="22" />
+                </svg>
+              </button>
+
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask about leave, VPN, laptop refresh, or request a ticket…"
+                autocomplete="off"
+              />
+
+              <button type="submit" class="send-btn" id="sendBtn">
+                <span>Ask</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- ChatGPT / Gemini-style live listening bar -->
+            <div class="composer-listening" id="listeningBar" hidden>
+              <button type="button" class="voice-circle cancel" id="voiceCancelBtn" title="Cancel recording" aria-label="Cancel voice recording">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+
+              <div class="listening-center">
+                <span class="listen-indicator" aria-hidden="true">
+                  <i class="listen-dot"></i>
+                  <span class="listen-label">Listening</span>
+                </span>
+                <canvas id="voiceWaveCanvas" class="voice-wave" width="320" height="28"></canvas>
+                <span class="rec-timer" id="recTimer">0:00</span>
+              </div>
+
+              <button type="button" class="voice-circle confirm" id="voiceConfirmBtn" title="Stop and send voice question" aria-label="Stop and send voice recording">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Transcribing state inside composer -->
+            <div class="composer-transcribing" id="transcribingBar" hidden>
+              <span class="tx-spinner" aria-hidden="true"></span>
+              <span class="tx-text">Transcribing &amp; checking guardrails…</span>
+            </div>
+          </div>
+          <div class="composer-foot">
+            <span id="activeContextHint">Context: E102 · Priya Nair</span>
+            <span id="composerHintRight">Voice &amp; text share the same guardrails &amp; PII redaction</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Calm Activity & Transparency Drawer -->
+      <aside class="detail-rail" aria-label="Verification and activity">
+        <nav class="seg-tabs" role="tablist">
+          <button class="seg-tab active" data-tab="trace" role="tab">Verification</button>
+          <button class="seg-tab" data-tab="tickets" role="tab">Tickets <span class="tab-pill" id="ticketCount">0</span></button>
+          <button class="seg-tab" data-tab="audit" role="tab">Audit Log</button>
+        </nav>
+
+        <div class="tab-panel active" id="tab-trace">
+          <div class="detail-section">
+            <h3>Guardrail Checks</h3>
+            <div class="check-grid" id="guardrailGrid">
+              <div class="check-item idle"><span>Injection Filter</span><strong>Waiting</strong></div>
+              <div class="check-item idle"><span>HR/IT Scope</span><strong>Waiting</strong></div>
+              <div class="check-item idle"><span>PII Redaction</span><strong>Waiting</strong></div>
+              <div class="check-item idle"><span>RAG Grounding</span><strong>Waiting</strong></div>
+            </div>
+            <p class="detail-note" id="traceMeta">Run a text or voice query to inspect live checks.</p>
+          </div>
+
+          <div class="detail-section">
+            <h3>Tools Invoked</h3>
+            <div id="toolTraceList" class="stack-cards">
+              <div class="empty-soft">No tools called yet.</div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h3>Cited Policy Sources</h3>
+            <div id="citationList" class="stack-cards">
+              <div class="empty-soft">Sources appear when company policies are searched.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-tickets">
+          <div class="detail-head-row">
+            <div class="filter-toggle">
+              <button type="button" class="ft-btn active" data-scope="mine" id="filterMineBtn">This employee</button>
+              <button type="button" class="ft-btn" data-scope="all" id="filterAllBtn">All org</button>
+            </div>
+            <button type="button" class="link-btn" id="refreshTicketsBtn">Refresh</button>
+          </div>
+          <div id="ticketList" class="stack-cards">
+            <div class="empty-soft">Loading tickets…</div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-audit">
+          <div class="detail-head-row">
+            <h3>Recent Activity</h3>
+            <button type="button" class="link-btn" id="refreshAuditBtn">Refresh</button>
+          </div>
+          <div id="auditList" class="stack-cards">
+            <div class="empty-soft">Loading audit log…</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=2.1"></script>
+</body>
+</html>

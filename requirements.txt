@@ -1,0 +1,30 @@
+# Core agent & LLM orchestration
+langgraph>=0.3.0
+langchain-core>=0.3.30
+langchain-openai>=0.3.0
+openai>=1.65.0
+
+# MCP (Model Context Protocol) official SDK (pin v1 for FastMCP & streamablehttp_client)
+mcp[cli]>=1.6.0,<2.0.0
+
+# Database & vector search
+psycopg[binary,pool]>=3.2.0
+pgvector>=0.3.6
+
+# Free local embeddings & neural TTS (no API key required)
+fastembed>=0.4.0,<1.0.0
+edge-tts>=7.0.0
+
+# API & server
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.20
+httpx>=0.28.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.1
+
+# Testing & linting
+pytest>=8.3.0
+pytest-asyncio>=0.25.0
+ruff>=0.9.0
